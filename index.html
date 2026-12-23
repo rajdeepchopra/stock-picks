@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Strata — Compounder screen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#161c2b;font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--b:#304fff;--g:#687184;--l:#e5e8ee;font-variant-numeric:tabular-nums}button,a{color:inherit;font:inherit;cursor:pointer}button{border:0;background:none;padding:0}button:hover,a:hover{color:var(--b)}header{background:white;border-bottom:1px solid var(--l)}main,nav{width:92%;max-width:1250px;margin:auto}nav,.row,.brand,.tools,.legend{display:flex;align-items:center;gap:16px}nav{height:70px;gap:32px;color:var(--g);font-weight:500}.brand{font-size:24px;color:#101523;letter-spacing:-1px;font-weight:750;gap:9px;margin-right:26px}.mark{width:32px;height:30px;background:repeating-linear-gradient(90deg,var(--b) 0 8px,transparent 8px 11px);transform:skew(-16deg);clip-path:polygon(0 60%,34% 60%,34% 30%,68% 30%,68% 0,100% 0,100% 100%,0 100%)}
+.active{color:var(--b);height:100%;border-bottom:2px solid}.push{margin-left:auto}.export{background:var(--b);color:white;padding:11px 16px;border-radius:9px;font-weight:550;box-shadow:0 3px 7px #304fff22;transition:.2s}.export:hover{color:white;transform:translateY(-2px);background:#203add}
+.hero{position:relative;padding:42px 0 34px;isolation:isolate}canvas{position:absolute;right:0;top:0;width:58%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 32%,#000 90%,transparent)}small,.label{font-size:11px;font-weight:650;letter-spacing:1.5px;text-transform:uppercase;color:var(--b)}h1{font-size:clamp(36px,4.3vw,60px);letter-spacing:-.055em;margin:11px 0 13px;line-height:1.04}p{color:var(--g);line-height:1.55;margin:7px 0}.stats{display:flex;margin-top:26px;gap:21px;color:var(--g);font-size:13px}.stats span+span{border-left:1px solid #d7dbe4;padding-left:21px}.stats b{color:#171d2b;font-size:18px;margin-right:5px}.stats b.blue{color:var(--b)}
+article,dialog{background:white;border:1px solid var(--l);border-radius:16px;box-shadow:0 3px 8px #16244004;overflow:hidden;animation:rise .55s both}h2{margin:0;font-size:19px;letter-spacing:-.6px}.row{padding:20px 23px;justify-content:space-between}.tools{gap:3px;padding:4px;border-radius:10px;background:#f2f4f8}.tools button{padding:7px 13px;border-radius:7px;font-size:13px;color:var(--g)}.tools .on{background:white;box-shadow:0 1px 5px #25305020;color:#172032;font-weight:600}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}td,th{padding:16px 13px;border-block:1px solid var(--l)}th{font-weight:500;background:#fafbfc;color:var(--g);font-size:12px;padding-block:12px}td:first-child,th:first-child{text-align:left;padding-left:23px}td:last-child{padding-right:23px}tbody tr{transition:.2s}#grid tbody tr{cursor:pointer}#grid tbody tr:hover{background:#f6f8ff}.company{display:flex;align-items:center;gap:12px;text-align:left;font-size:15px;font-weight:650}.muted,.company em{color:var(--g);font-size:12px;font-style:normal;font-weight:400;display:block;margin-top:4px}.logo{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--l);border-radius:11px;background:white}.score{color:var(--b);font-weight:650;display:inline-flex;align-items:center;gap:10px}.bar{width:60px;background:#e9edff;height:5px;border-radius:9px;overflow:hidden}.bar i{display:block;background:var(--b);height:100%;transform-origin:left;animation:fill .8s both}.foot{padding:14px 23px;color:var(--g);font-size:12px;line-height:1.6}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.cards article{animation-delay:.12s}.legend{font-size:12px;gap:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.legend button[aria-pressed=false]{opacity:.38}.plot{padding:0 18px 12px}.plot svg{display:block;width:100%}.line{stroke-dasharray:900;animation:draw 1.5s both}.note{padding:0 23px 16px}.note b{font-size:13px}.note p{font-size:13px}.note+.note{border-top:1px solid var(--l);padding-top:16px}footer{padding:0 0 30px;color:var(--g);font-size:12px;line-height:1.65}dialog{width:min(640px,94vw);max-height:85vh;overflow:auto;padding:24px;color:inherit}dialog::backdrop{background:#131a3255;backdrop-filter:blur(4px)}dialog h2{margin-bottom:20px}dialog h3{margin:22px 0 6px}dialog a{color:var(--b);display:inline-block;margin:7px 12px 7px 0}dialog td{padding:10px;font-size:13px}dialog td:first-child{padding-left:0}#close{position:sticky;top:0;z-index:10;float:right;display:grid;place-items:center;width:44px;height:44px;margin:-8px -8px 0 8px;border-radius:12px;font-size:26px;line-height:1;background:#1c293d;color:#eaf0ff;touch-action:manipulation}
+#close:hover,#close:focus-visible{background:#344968;color:white}
+#content h2{padding-right:44px;overflow-wrap:anywhere}.date{font-size:13px}.chev{font-size:22px;color:#8792a9}@keyframes rise{from{opacity:0;transform:translateY(10px)}}@keyframes fill{from{transform:scaleX(0)}}@keyframes draw{from{stroke-dashoffset:900}}
+@media(max-width:820px){.cards{grid-template-columns:1fr}.date,nav .active{display:none}nav{gap:14px;font-size:12px}.brand{margin-right:auto;font-size:21px}.hero{padding:30px 0}.row{flex-wrap:wrap;padding:16px}.stats{gap:9px;font-size:11px}.stats span+span{padding-left:9px}.stats b{display:block}.hero p{max-width:68%}canvas{opacity:.45}.export{font-size:12px;padding:9px}.tools button{padding:7px 9px}.mark{width:30px}nav{height:60px}.cards h2{font-size:17px}#grid td:first-child,#grid th:first-child{position:sticky;left:0;background:white;padding-left:12px;z-index:1}.company{gap:6px}.logo{width:30px}.company em{font-size:10px}}
+@media(max-width:460px){nav{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}.brand{font-size:18px}.export{font-size:11px}.hero h1{max-width:270px}.legend{gap:7px}.stats b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><nav><div class="brand"><i class="mark"></i>Strata</div><button class="active" onclick="window.scrollTo(0,0)">Screener</button><button onclick="info()">Methodology</button><button onclick="sources()">Sources</button><button id="motion" class="push" aria-label="Toggle animations">Motion</button><span class="date">Dec 23, 2026</span><button class="export" onclick="downloadCSV()">↓ &nbsp; Export CSV</button></nav></header>
+<main><section class="hero"><canvas aria-hidden="true"></canvas><small>VTI &nbsp; / &nbsp; US EQUITIES</small><h1>Compounder screen</h1><p>Explore five years of growth, profitability and financial strength.</p><div class="stats" id="stats"></div></section>
+<section class="leaders" aria-label="Top three qualified companies by total score" id="leaders"></section>
+<article><div class="row"><h2>VTI holdings</h2><a href="#research" class="jump">Compare annual ROE ↓</a><div class="tools" id="tabs"></div></div><div id="controls"><input type="search" id="search" aria-label="Search holdings" placeholder="Search name, symbol or ISIN" oninput="render()"><select aria-label="Review status" id="filter" onchange="render()"><option value="strict">Top 20 · Qualified only</option><option value="top">Top 100 overall</option><option value="">All holdings</option><option>Qualified</option><option value="1">Exactly 1 missed gate</option><option value="2">Exactly 2 missed gates</option><option>Excluded</option><option>Incomplete</option></select><select aria-label="Sort holdings" id="sort" onchange="render()"><option value="score">Overall score ↓</option><option value="miss">Fewest missed gates</option><option value="vti">VTI position</option><option value="price">Share price CAGR ↓</option><option value="growth">Revenue CAGR ↓</option><option value="name">Ticker A–Z</option></select><button id="compare" onclick="comparePicked()" disabled>Compare stocks</button><button id="reset" onclick="picked.clear(); render(tab,page)" hidden>Clear</button><span id="summary"></span></div><details class="guide"><summary>How to read the scores · FY2025–26</summary><p>Qualified companies pass all seven financial tests. Top 100 includes every review status. Partial scores cover only the financial tests and can earn up to 54 points. Unverified metrics earn zero.</p><p>Forward PEG uses forecast adjusted earnings growth. Price growth excludes dividends and spans 2021–25. The reinvestment bonus can disadvantage banks, insurers and asset-light services. Ownership covers Q3 2025 to Q3 2026.</p><button onclick="info()">See scoring rules ↗</button></details><div class="scroll" id="grid"></div><div class="foot">Loading holdings…</div></article>
+<article id="research"><div class="row"><div><h2>Return on equity</h2><p>Five reported years per company · FY2021–26</p></div><div class="tools" id="views"></div></div>
+<div class="subtools"><span id="chosen"></span><button onclick="chosen=new Set(rankings);chart()">Select all</button><button onclick="chosen.clear();chart()">Clear</button></div>
+<div id="legend" class="legend"></div><div id="plot" class="plot"></div><div class="foot">Toggle tickers to compare. Hover over a point for the reported ROE. A dash marks a year outside the company’s five-year window.</div></article>
+<style>#research{margin:20px 0;scroll-margin-top:14px}#research h2{font-size:25px}#research .row{padding-bottom:8px}#research p{font-size:13px}#legend{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;padding:8px 22px 15px}#legend button{background:#1c293d;padding:10px;border:1px solid #324156;border-radius:8px;letter-spacing:.03em;font-weight:600}#legend button:hover,.series:hover{filter:brightness(1.25)}#legend button:hover{transform:translateY(-2px)}#legend button[aria-pressed=false]{background:transparent}#legend button,.series{transition:opacity .22s,transform .2s,filter .2s}.series{cursor:pointer}.series:hover polyline{stroke-width:4}.series polyline{stroke-dasharray:1;animation:trace 1s ease-out both}.series circle{animation:rise .45s ease .3s both}#plot{overflow:auto}#plot svg{min-width:695px}#plot.Theses{display:grid;grid-template-columns:1fr 1fr;gap:10px}#plot .note{border:1px solid var(--l);border-radius:12px;padding:15px;animation:rise .35s both}#plot.Table{max-height:680px}#plot.Table td:first-child{position:sticky;left:0;background:#131c2b}#plot table,#log div,dialog h2,h1,.hero p,.stats span{animation:rise .5s both}.hero p{animation-delay:.1s}.stats span{animation-delay:.18s}.stats span:nth-child(2){animation-delay:.25s}.stats span:nth-child(3){animation-delay:.32s}.stats span:nth-child(4){animation-delay:.39s}#compare{background:#283957;padding:9px 12px;border-radius:8px;font-size:13px}#compare:disabled{opacity:.7}.pick{accent-color:#91a6ff;cursor:pointer;margin-right:9px;width:16px;height:16px;vertical-align:middle}#grid .company{display:inline-flex;vertical-align:middle}.empty{text-align:center;padding:50px}.jump{color:var(--b);font-size:13px}.subtools{display:flex;align-items:center;gap:14px;padding:7px 22px;font-size:13px;color:var(--g)}.subtools button{color:var(--b)}#controls select{max-width:100%}.wide{width:min(900px,94vw)}@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:820px){#legend{grid-template-columns:repeat(4,1fr);padding:10px}#legend button{padding:9px 3px}#plot.Theses{grid-template-columns:1fr}#grid td:first-child,#grid th:first-child{max-width:175px}#grid .company em{max-width:100px}.subtools{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style><footer>Dec 23, 2026 snapshot · VTI holdings as of Nov 30, 2026. The 15% reinvestment threshold favors capital-intensive industries and can disadvantage financials, payment networks, consumer staples, professional services and franchisors. N/A indicates unverified data. <button onclick="info()">View scoring rules ↗</button></footer></main>
+<dialog><button id="close" type="button" aria-label="Close">×</button><div id="content"></div></dialog>
+<style>
+#ask{position:fixed;right:20px;bottom:18px;background:#171f38;color:white;border-radius:30px;padding:14px 20px;box-shadow:0 5px 24px #16244033;z-index:3;transition:.2s}#ask:hover{transform:translateY(-3px)}footer{padding-bottom:88px}
+dialog:has(#log){margin:auto 18px 18px auto;width:min(435px,94vw);padding:21px}#log{height:min(42vh,385px);overflow:auto;padding:8px 0;scrollbar-width:thin}#log div{background:#f2f5fa;white-space:pre-wrap;line-height:1.55;padding:12px;border-radius:12px;margin:8px 0;overflow-wrap:anywhere}#log .user{margin-left:15%;background:#e6ebff;color:#1830ad}form{display:flex;gap:8px;margin-top:12px}input{font:inherit;border:1px solid #dadeeb;border-radius:10px;padding:12px;min-width:0;flex:1}.prompt{font-size:12px;color:var(--b);margin-right:12px;padding:7px 0}
+</style><button id="ask" onclick="chat()">✦ &nbsp; Ask Strata</button>
+<style>body{color-scheme:dark;--b:#95aaff;--g:#a6b2c8;--l:#293448;background:#0c111c;color:#f2f5fc}header,article,dialog,#grid td:first-child,#grid th:first-child{background:#131c2b}header{background:#0e1522}.stats b,.brand,.tools .on{color:#f2f5fc}.stats span+span{border-color:var(--l)}.export,.tools .on{background:#435ecc}.tools,th,#log div,input,select{background:#0e1522}.bar{background:#33415e}.hero{padding:32px 0 28px}canvas{filter:brightness(1.55)}.stats{margin-top:20px}.stats b.blue,.ok{color:#56dfb8}.bad{color:#ffb685}.pending{color:#a6b2c8}.pill{font-size:12px;padding:5px 9px;border-radius:6px;background:#ffffff08;display:inline-block}.logo{background:#e9eef9}.scroll{max-height:510px;scrollbar-color:#465676 transparent}thead{position:sticky;top:0;z-index:2}td,th{padding:12px}#grid tbody tr:hover,#grid tbody tr:hover td:first-child,#log .user{background:#20304a;color:white}.company{color:inherit;transition:transform .23s}.company:hover{transform:translateX(3px)}button,input,select{transition:background .2s,color .2s,box-shadow .2s}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--b)}#ask{background:#435ecc;border:1px solid #748cfa}.row{flex-wrap:wrap;padding:16px 22px}#search,select{padding:10px 12px;border:1px solid #354158;border-radius:9px;color:inherit;font-size:13px}#search{max-width:280px}#controls{padding:0 22px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}#summary{font-size:12px;color:var(--g);margin-left:auto}#grid table{animation:rise .32s ease-out}#grid td:nth-child(2){text-align:left}#grid th:nth-child(2){text-align:left}.why{font-size:12px;color:var(--g);margin-top:4px}#grid .company em{max-width:185px;overflow:hidden;text-overflow:ellipsis}.foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.foot button{color:var(--b)}button:disabled{opacity:.35;cursor:default}dialog{animation:rise .26s ease-out}#log .user{color:#dce6ff}#plot svg{fill:#a6b2c8}#plot path{stroke:#35425a}#plot circle{stroke:#131c2b}.muted{color:#a6b2c8}
+@media(max-width:680px){.row,#controls{padding-inline:12px}#grid td:first-child,#grid th:first-child{max-width:148px}#grid .company em{max-width:98px}.stats{display:grid;grid-template-columns:repeat(2,1fr)}.stats span+span{padding:0;border:0}.stats b{display:inline}#summary{margin-left:0}#search{flex-basis:100%;max-width:none}.tools button{font-size:12px}#grid td:first-child .muted{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#motion{border:1px solid var(--l);padding:7px 10px;border-radius:20px;font-size:12px;white-space:nowrap}
+#motion[aria-pressed=true]{color:#66e6cd}
+#progress{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#5367ff,#a576ff,#62ffef);box-shadow:0 0 13px #68cbff;transform-origin:left;z-index:10;pointer-events:none}
+.hero canvas{pointer-events:none}
+.stats b{font-variant-numeric:tabular-nums;display:inline-block}
+.score{position:relative;white-space:nowrap}
+.score:after{content:'';position:absolute;left:0;bottom:-6px;width:var(--level,0%);height:3px;border-radius:3px;background:linear-gradient(90deg,#6574ff,#59ebd2);transform-origin:left}
+
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 #6785ff85}70%,100%{box-shadow:0 0 0 13px #6785ff00}}
+@keyframes springIn{0%{opacity:0;transform:translateY(23px) scale(.94)}70%{opacity:1;transform:translateY(-3px) scale(1.008)}100%{transform:none}}
+@keyframes backdropIn{from{opacity:0}}
+@keyframes boost{from{scale:.65;opacity:.35}65%{scale:1.1}to{scale:1;opacity:1}}
+@keyframes logoBeat{0%,74%,100%{scale:1 1}80%{scale:1 .65}88%{scale:1 1.25}}
+html.calm *,html.calm *::after,html.calm *::before,html.calm dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:no-preference){
+html:not(.calm){scroll-behavior:smooth}
+.mark{animation:logoBeat 4s infinite;transform-origin:bottom}
+header{animation:rise .4s both}
+.hero h1 span span{animation:glint 6s ease-in-out infinite;animation-delay:var(--glint)}
+@keyframes glint{0%,18%,100%{color:inherit;text-shadow:none}8%{color:#83f7eb;text-shadow:0 0 22px #5099ff99}}
+.hero small{animation:rise .3s both;display:inline-block}
+button,a,select,input,.pill,.company,.score{transition:translate .23s,scale .23s,color .2s,background-color .2s,box-shadow .25s,border-color .2s}
+button:not(:disabled):hover,select:hover,.jump:hover{translate:0 -2px}
+button:not(:disabled):active{scale:.91}
+.tools .on,#compare:enabled,.pick:checked{animation:boost .34s both}
+.export:hover,.tools .on{box-shadow:0 4px 19px #5870ff45}
+#search:focus,select:focus-visible{box-shadow:0 0 0 4px #748dff38,0 0 25px #557eff32}
+#ask{animation:pulseRing 2.8s infinite}
+dialog[open]{animation:springIn .38s both}
+dialog::backdrop{animation:backdropIn .28s both}
+#grid td{transition:background-color .18s,box-shadow .18s}
+#grid tr:hover td:first-child{box-shadow:inset 4px 0 #60f3d7}
+#grid tr:hover .company{translate:5px 0}
+#grid tr:hover .score,#grid tr:hover .pill{scale:1.09}
+#grid tr:has(.pick:checked) td{background-color:#24385a}
+.score:after{animation:fill .65s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--lag)}
+.series circle{transform-box:fill-box;transform-origin:center;animation:boost .4s backwards}
+.series:hover circle{filter:drop-shadow(0 0 5px #82cfff)}
+#log div:last-child{animation:springIn .34s both}
+#log div:not(:last-child){animation:none}
+}
+@media(max-width:900px){nav .date{display:none}}
+
+body{background:radial-gradient(ellipse 75% 480px at 75% 0,#19284666,transparent),#0c111c}
+.hero p{color:#b6c3dc;line-height:1.55;max-width:47ch}
+.hero small{color:#9eb2ff;letter-spacing:.16em}
+.leaders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.leader{--accent:#64eed1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;text-align:left;padding:18px 20px;color:inherit;background:linear-gradient(112deg,#172337,#101a2c);border:1px solid #30405a;border-radius:16px;position:relative;overflow:hidden;isolation:isolate}
+.leader:nth-child(2){--accent:#94b5ff}
+.leader:nth-child(3){--accent:#c5a3ff}
+.leader::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at right bottom,var(--accent),transparent 68%);opacity:.12;z-index:-1}
+.leader:hover,.leader:focus-visible{border-color:var(--accent);box-shadow:0 9px 24px #05091b55}
+.leader small{color:var(--accent);font-weight:650;letter-spacing:.12em;font-size:10px}
+.leader b{font-size:24px;letter-spacing:-.04em}
+.leader strong{font-size:22px;text-align:right}
+.leader em{color:#aebed7;font-size:12px;font-style:normal}
+.leader svg{width:100%;height:36px;grid-column:1/-1;overflow:visible;color:var(--accent)}
+.leader path{stroke-dasharray:1;animation:trace 1.2s ease-out both}
+.leader:hover path{filter:drop-shadow(0 0 4px currentColor)}
+.guide{padding:10px 22px 14px;color:#b4c1d8;font-size:13px;line-height:1.55}
+.guide summary{cursor:pointer;width:fit-content}
+.guide button{color:var(--b)}
+#grid th,#plot th{background:#182439}
+#grid th:first-child,#grid td:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 var(--l)}
+#grid .company em{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:760px){
+.leaders{gap:7px;margin-bottom:14px}
+.leader{padding:11px;gap:5px;grid-template-columns:1fr}
+.leader small{font-size:9px;letter-spacing:.05em}
+.leader b{font-size:18px}
+.leader strong{font-size:16px;text-align:left}
+.leader svg{height:24px}
+.leader em{font-size:10px}
+.leader .arrow{display:none}
+.guide{padding-inline:12px}
+.hero p{max-width:80%}
+}
+</style><script src="data.js"></script><script src="app.js"></script></html>
